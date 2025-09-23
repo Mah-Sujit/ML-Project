@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Predict</title></head>
+  <body>
+    <h2>Prediction form</h2>
+    {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+    {% if results is not none %}<p>Prediction: <b>{{ results }}</b></p>{% endif %}
+
+    <form action="/predictdata" method="post">
+      <label>Gender:
+        <select name="gender">
+          <option>female</option>
+          <option>male</option>
+        </select>
+      </label><br><br>
+
+      <label>Ethnicity:
+        <select name="ethnicity">
+          <option>group A</option><option>group B</option>
+          <option>group C</option><option>group D</option><option>group E</option>
+        </select>
+      </label><br><br>
+
+      <label>Parental Education:
+        <select name="parental_level_of_education">
+          <option>some high school</option>
+          <option>high school</option>
+          <option>some college</option>
+          <option>associate's degree</option>
+          <option>bachelor's degree</option>
+          <option>master's degree</option>
+        </select>
+      </label><br><br>
+
+      <label>Lunch:
+        <select name="lunch">
+          <option>standard</option>
+          <option>free/reduced</option>
+        </select>
+      </label><br><br>
+
+      <label>Test Prep:
+        <select name="test_preparation_course">
+          <option>none</option>
+          <option>completed</option>
+        </select>
+      </label><br><br>
+
+      <label>Reading Score:
+        <input name="reading_score" type="number" step="any" required>
+      </label><br><br>
+
+      <label>Writing Score:
+        <input name="writing_score" type="number" step="any" required>
+      </label><br><br>
+
+      <button type="submit">Predict</button>
+    </form>
+  </body>
+</html>
